@@ -1,10 +1,8 @@
 <template>
-  <div class = "wrapper">
     <div class = "container">
     <div class = "row">
       <div class="about" v-html="$t('about.about_txt')"></div>
     </div>
-  </div>
   </div>
 </template>
 

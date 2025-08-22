@@ -3,7 +3,7 @@ import i18n from '@/lang/index.js'; // ← импортируй i18n
 
 export const useLanguageStore = defineStore('language', {
     state: () => ({
-      currentLang: localStorage.getItem('lang') || i18n.global.locale.value || 'ru',
+      currentLang: localStorage.getItem('lang') || i18n.global.locale.value || 'ru', 
       messages: {}
     }),
     actions: {

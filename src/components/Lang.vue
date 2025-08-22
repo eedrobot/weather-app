@@ -3,7 +3,7 @@
     <div class = "current-lang" @click = "toggle">{{ languageStore.currentLang.toUpperCase() }}</div>
         <transition name="slide">
             <ul class = "lang-menu" v-show = "!show">
-                <li @click = "changeLanguage(code)" v-for = "code in Object.keys(availableLanguages)" :key = "code">{{ code.toUpperCase() }}</li>
+                <li @click = "changeLanguage(lang.code)" v-for = "code in Object.keys(availableLanguages)" :key = "code">{{ code.toUpperCase() }}</li>
             </ul>
         </transition>
    </div>

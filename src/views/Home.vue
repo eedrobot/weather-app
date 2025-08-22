@@ -1,18 +1,15 @@
 <template>
-  <div class = "wrapper" :class="store.temperature !== null 
+  <div class = "wrapper-weather" :class="store.temperature !== null 
              ? (store.temperature > 16 ? 'warm' : 'cold') 
              : ''">
 
     <Search />
     <Loader :isLoading = "store.isLoading"/>
 
-    <transition name="slide">
-      <WeatherCurrent v-if="weather" />
-    </transition>
+    <WeatherCurrent v-if="weather" />
 
-    <transition name="slide">
-      <WeatherForecast v-if="weatherForecast.length" />
-    </transition>
+    <WeatherForecast v-if="weatherForecast.length" />
+
 
 
   </div>
@@ -77,11 +74,11 @@ export default defineComponent ({
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-  .wrapper.cold {
+  .wrapper-weather.cold {
     background: url('../assets/bg-cold.jpg') no-repeat center center;
     background-size: cover;
   }
-  .wrapper.warm {
+  .wrapper-weather.warm {
     background: url('../assets/bg-warm.jpg') no-repeat center center;
     background-size: cover;
   }
