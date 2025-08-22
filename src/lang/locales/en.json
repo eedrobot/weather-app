@@ -1,0 +1,20 @@
+{
+    "pages": {
+        "title": {
+          "home": "Home",
+          "about": "About"
+        }
+      },
+      "search": "Search...",
+      "forecast": {
+        "fiveDays": "Five Days Forecast"
+      },
+    "error": {
+        "empty": "Please enter city name.",
+        "notFound": "City not found. Check the name.",
+        "general": "An error occurred while fetching data."
+      },
+      "about": {
+        "about_txt":  "<p>Mini Weather App is a web application that allows users to get weather information for a specific location. It provides a user-friendly interface for accessing current and forecasted weather data for any city by simply entering its name.</p><p>The application is designed to be simple and easy to use, making it ideal for people who want quick weather updates without the need for a more complex and feature-heavy weather app.</p><p>The app uses an API to fetch weather data and displays it to the user in a visually appealing format. It shows basic weather details such as temperature.</p><p>Mini Weather App is built with modern web technologies like Vue.js, HTML, CSS, and JavaScript, making it lightweight and fast. Overall, the Mini Weather App is a great tool for anyone who wants quick and easy access to weather information. Its clean and intuitive interface makes it the perfect choice for those who want to stay updated without unnecessary features and clutter.</p><p>Whether you are planning a trip or just want to check the daily forecast, the Mini Weather App has you covered.</p>"
+      }
+  }
