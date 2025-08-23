@@ -9,7 +9,7 @@
               <div class = "toggle-item"></div>
             </div>
             <transition name="slide">
-              <ul class = "mobile-menu" name="slide" v-if = "show">
+              <ul class = "mobile-menu" name="slide" v-if = "!show">
                 <li v-for = "page in pages" :key = "page.path">
                     <router-link :to = "page.path">{{ $t(page.title) }}</router-link>
                 </li>
