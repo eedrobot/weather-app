@@ -6,11 +6,13 @@
     <Search />
     <Loader :isLoading = "store.isLoading"/>
 
-    <WeatherCurrent v-if="weather" />
+    <transition name="fade-down">
+      <WeatherCurrent v-if="weather" />
+    </transition>
 
-    <WeatherForecast v-if="weatherForecast.length" />
-
-
+    <transition name="fade-down">
+      <WeatherForecast v-if="weatherForecast.length" />
+    </transition>
 
   </div>
   
@@ -77,10 +79,42 @@ export default defineComponent ({
   .wrapper-weather.cold {
     background: url('../assets/bg-cold.jpg') no-repeat center center;
     background-size: cover;
+    transition: background 0.4s ease;
+    animation: bgChange 0.2s ease-in-out forwards;
   }
   .wrapper-weather.warm {
     background: url('../assets/bg-warm.jpg') no-repeat center center;
     background-size: cover;
+    transition: background 0.4s ease;
+    animation: bgChange 0.2s ease-in-out forwards;
   }
+
+  @keyframes bgChange {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+  /* Анимация появления данных с API */
+.fade-down-enter-active,
+.fade-down-leave-active {
+  transition: all 0.4s ease;
+}
+
+.fade-down-enter-from,
+.fade-down-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.fade-down-enter-to,
+.fade-down-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 </style>

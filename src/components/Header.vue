@@ -9,7 +9,7 @@
               <div class = "toggle-item"></div>
             </div>
             <transition name="slide">
-              <ul class = "mobile-menu" name="slide" v-show = "!show">
+              <ul class = "mobile-menu" name="slide" v-if = "show">
                 <li v-for = "page in pages" :key = "page.path">
                     <router-link :to = "page.path">{{ $t(page.title) }}</router-link>
                 </li>
@@ -179,17 +179,19 @@ export default defineComponent ({
   /* Анимация slide */
 .slide-enter-active,
 .slide-leave-active {
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, opacity 0.1s ease;
 }
 .slide-enter-from,
 .slide-leave-to {
   max-height: 0;
   transform: translateY(-10px);
+  opacity: 0;
 }
 .slide-enter-to,
 .slide-leave-from {
   max-height: 500px; /* или auto с JS, но здесь ограничим вручную */
   transform: translateY(0);
+  opacity: 1;
 }
 
   @media (max-width: 767.98px) {
